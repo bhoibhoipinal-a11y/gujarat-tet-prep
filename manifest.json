@@ -1,0 +1,20 @@
+{
+  "name": "ગુજરાત TET-1 અને TET-2 તૈયારી",
+  "short_name": "TET પ્રેપ",
+  "description": "ગુજરાત TET-1 (ધોરણ 1-5) અને TET-2 (ધોરણ 6-8) મોક ટેસ્ટ, જૂના પેપર (PYQ), ભૂલ બેંક અને વિશ્લેષણ એપ.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "lang": "gu",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
