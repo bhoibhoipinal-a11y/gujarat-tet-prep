@@ -15,9 +15,9 @@ window.TETAds = (function () {
       height: 50
     },
     banner_300x250: {
-      enabled: false,
-      key: '',
-      src: '',
+      enabled: true,
+      key: '087850ba99ea4ff39a5bf0b4b7bb4ae9',
+      src: 'https://bauval.org/22/087850ba99ea4ff39a5bf0b4b7bb4ae9',
       width: 300,
       height: 250
     }

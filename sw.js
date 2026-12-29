@@ -2,7 +2,7 @@
    Service Worker — Offline App-Shell Caching for Gujarat TET Prep PWA
    ========================================================================== */
 
-const CACHE_NAME = 'gujarat-tet-prep-v6';
+const CACHE_NAME = 'gujarat-tet-prep-v7';
 const APP_SHELL = [
   './',
   './index.html',
