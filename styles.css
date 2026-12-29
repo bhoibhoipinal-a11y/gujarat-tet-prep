@@ -1380,6 +1380,11 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mobile-palette-btn {
+  white-space: nowrap;
 }
 
 .timer-pill {
@@ -1413,7 +1418,7 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
@@ -1534,13 +1539,32 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
 }
 
 .exam-footer-actions {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
-  flex-wrap: wrap;
-  padding-top: 12px;
+  padding-top: 14px;
   border-top: 1px solid var(--border);
+}
+
+.exam-nav-prev {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.exam-nav-next {
+  grid-column: 2;
+  grid-row: 1;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.exam-nav-clear {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  justify-content: center;
+  min-height: 40px;
 }
 
 .kbd-hint {
@@ -1633,14 +1657,6 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
   border-color: var(--accent);
   box-shadow: 0 0 0 2.5px var(--accent-ring);
   transform: scale(1.04);
-}
-
-.mobile-palette-fab {
-  position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  z-index: 15;
-  box-shadow: var(--shadow-lg);
 }
 
 .mobile-drawer-backdrop {
@@ -1906,6 +1922,22 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
   }
 }
 
+@media (min-width: 560px) {
+  .exam-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .exam-nav-prev,
+  .exam-nav-clear,
+  .exam-nav-next {
+    min-height: 36px;
+  }
+  .exam-nav-next {
+    margin-left: auto;
+  }
+}
+
 @media (min-width: 960px) {
   .exam-body {
     grid-template-columns: 1fr 310px;
@@ -1916,7 +1948,7 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
     position: sticky;
     top: 76px;
   }
-  .mobile-palette-fab {
+  .mobile-palette-btn {
     display: none !important;
   }
   .kbd-hint {

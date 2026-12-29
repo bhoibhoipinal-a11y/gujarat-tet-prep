@@ -2,7 +2,7 @@
    Service Worker — Offline App-Shell Caching for Gujarat TET Prep PWA
    ========================================================================== */
 
-const CACHE_NAME = 'gujarat-tet-prep-v3';
+const CACHE_NAME = 'gujarat-tet-prep-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -41,24 +41,16 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Same-origin shell files: cache-first with network update
+  // Same-origin shell files: network-first with offline cache fallback
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(event.request).then((cached) => {
-        if (cached) {
-          fetch(event.request).then((resp) => {
-            if (resp && resp.ok) caches.open(CACHE_NAME).then((c) => c.put(event.request, resp));
-          }).catch(() => {});
-          return cached;
+      fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
         }
-        return fetch(event.request).then((resp) => {
-          if (resp && resp.ok) {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-          }
-          return resp;
-        }).catch(() => caches.match('./index.html'));
-      })
+        return resp;
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }

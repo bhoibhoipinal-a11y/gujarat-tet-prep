@@ -183,6 +183,8 @@ window.TETExam = (function () {
     state.currentIndex = bounded;
     state.drawerOpen = false;
     renderExam();
+    const overlay = document.getElementById('examOverlay');
+    if (overlay) overlay.scrollTop = 0;
   }
 
   function toggleDrawer(open) {
@@ -280,6 +282,10 @@ window.TETExam = (function () {
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span>${timerTxt}</span>
             </div>
+            <button type="button" class="btn btn-sm btn-secondary mobile-palette-btn" data-exam-act="openDrawer" aria-label="પ્રશ્ન પેલેટ ખોલો">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span class="tabular">${answered}/${state.questions.length} • પેલેટ</span>
+            </button>
             <button type="button" class="btn btn-sm btn-primary" data-exam-act="submit">સબમિટ</button>
           </div>
         </div>
@@ -319,16 +325,12 @@ window.TETExam = (function () {
           </div>
 
           <div class="exam-footer-actions">
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button type="button" class="btn btn-sm btn-secondary" data-exam-act="prev" ${state.currentIndex === 0 ? 'disabled' : ''}>← પાછળ</button>
-              <button type="button" class="btn btn-sm btn-secondary" data-exam-act="clear" ${selected === undefined ? 'disabled' : ''}>જવાબ સાફ કરો</button>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              ${state.currentIndex < state.questions.length - 1
-                ? `<button type="button" class="btn btn-sm btn-primary" data-exam-act="next">આગળ →</button>`
-                : `<button type="button" class="btn btn-sm btn-primary" data-exam-act="submit">પરીક્ષા સબમિટ કરો</button>`
-              }
-            </div>
+            <button type="button" class="btn btn-sm btn-secondary exam-nav-prev" data-exam-act="prev" ${state.currentIndex === 0 ? 'disabled' : ''}>← પાછળ</button>
+            <button type="button" class="btn btn-sm btn-secondary exam-nav-clear" data-exam-act="clear" ${selected === undefined ? 'disabled' : ''}>જવાબ સાફ કરો</button>
+            ${state.currentIndex < state.questions.length - 1
+              ? `<button type="button" class="btn btn-sm btn-primary exam-nav-next" data-exam-act="next">આગળ →</button>`
+              : `<button type="button" class="btn btn-sm btn-primary exam-nav-next" data-exam-act="submit">પરીક્ષા સબમિટ કરો</button>`
+            }
           </div>
 
           <p class="kbd-hint">શોર્ટકટ: 1–4 અથવા A–D વિકલ્પ પસંદ કરવા • ←/→ પ્રશ્ન બદલવા • M રિવ્યૂ માર્ક કરવા</p>
@@ -340,11 +342,6 @@ window.TETExam = (function () {
           </div>
         </aside>
       </div>
-
-      <button type="button" class="btn btn-primary mobile-palette-fab" data-exam-act="openDrawer">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span>${answered}/${state.questions.length} • પેલેટ</span>
-      </button>
 
       ${state.drawerOpen ? `
         <div class="mobile-drawer-backdrop" data-exam-act="closeDrawer">
