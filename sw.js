@@ -2,7 +2,7 @@
    Service Worker — Offline App-Shell Caching for Gujarat TET Prep PWA
    ========================================================================== */
 
-const CACHE_NAME = 'gujarat-tet-prep-v5';
+const CACHE_NAME = 'gujarat-tet-prep-v6';
 const APP_SHELL = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const APP_SHELL = [
   './js/analytics.js',
   './js/exam.js',
   './js/ui.js',
+  './js/ads.js',
   './js/app.js'
 ];
 
@@ -55,14 +56,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // External fonts: network-first, fallback to cache
-  event.respondWith(
-    fetch(event.request).then((resp) => {
-      if (resp && resp.ok) {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
-      }
-      return resp;
-    }).catch(() => caches.match(event.request))
-  );
+  // External fonts only: network-first; bypass SW completely for third-party ad networks
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.ok) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return resp;
+      }).catch(() => caches.match(event.request))
+    );
+  }
 });

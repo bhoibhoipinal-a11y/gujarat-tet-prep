@@ -68,6 +68,10 @@ window.TETApp = (function () {
     else if (activeView === 'analytics') window.TETUI.renderAnalytics(main, ctx);
     else if (activeView === 'manage') window.TETUI.renderManage(main, ctx);
 
+    if ((activeView === 'home' || activeView === 'analytics') && window.TETAds) {
+      window.TETAds.mount(main, 'banner_320x50');
+    }
+
     refreshBadges();
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'auto' : 'auto' });
   }

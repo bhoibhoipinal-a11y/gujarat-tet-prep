@@ -683,6 +683,10 @@ window.TETExam = (function () {
       </div>
     `;
 
+    if (window.TETAds) {
+      window.TETAds.mount(resultOverlay.querySelector('.result-body'), 'result_banner');
+    }
+
     resultOverlay.querySelectorAll('[data-rev-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         reviewFilter = btn.dataset.revFilter;
