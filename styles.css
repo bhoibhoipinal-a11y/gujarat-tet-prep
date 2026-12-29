@@ -402,18 +402,21 @@ textarea:focus-visible {
 
 .mob-badge {
   position: absolute;
-  top: -5px;
-  right: -9px;
-  min-width: 16px;
-  height: 16px;
+  top: -6px;
+  right: -12px;
+  min-width: 17px;
+  height: 17px;
   padding: 0 4px;
   border-radius: var(--radius-pill);
+  line-height: 1;
   background: var(--wrong);
   color: #fff;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
   display: grid;
   place-items: center;
+  border: 1.5px solid var(--surface);
+  pointer-events: none;
 }
 
 /* Main Content Area */
@@ -1956,5 +1959,37 @@ html[data-theme="dark"][data-exam="tet2"] .hero-card {
   }
   .palette-grid {
     grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .exam-header {
+    padding: 8px 10px;
+  }
+  .exam-header-inner {
+    gap: 8px;
+  }
+  .exam-header-right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .timer-pill {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .mobile-palette-btn {
+    padding: 6px 8px;
+    font-size: 0.76rem;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .exam-header-right .btn-primary {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    flex-shrink: 0;
   }
 }

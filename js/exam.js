@@ -20,12 +20,29 @@ window.TETExam = (function () {
       .replace(/'/g, '&#39;');
   }
 
+  function shuffleQuestionOptions(q) {
+    if (!q || !Array.isArray(q.options) || q.options.length !== 4) return q;
+    const indices = [0, 1, 2, 3];
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
+    const newOptions = indices.map(i => q.options[i]);
+    const newAnswer = indices.indexOf(Number(q.answer));
+    return Object.assign({}, q, { options: newOptions, answer: newAnswer });
+  }
+
   function start(config) {
-    const questions = (config.questions || []).slice();
+    const questions = (config.questions || []).map(shuffleQuestionOptions);
     if (!questions.length) {
       window.TETApp.toast('આ વિભાગમાં હાલ કોઈ પ્રશ્નો ઉપલબ્ધ નથી.', 'warn');
       return;
     }
+
+    const toastHost = document.getElementById('toastHost');
+    if (toastHost) toastHost.innerHTML = '';
 
     // Proportional timer: 48 sec per Q (150 Qs = 120 min), min 3 min, max 120 min
     const computedSec = config.durationSec || Math.min(120 * 60, Math.max(180, questions.length * 48));
@@ -703,6 +720,9 @@ window.TETExam = (function () {
     document.getElementById('examOverlay').classList.add('hidden');
     document.getElementById('resultOverlay').classList.add('hidden');
     document.body.style.overflow = '';
+    if (window.TETApp && typeof window.TETApp.renderCurrentView === 'function') {
+      window.TETApp.renderCurrentView();
+    }
   }
 
   // Re-render responsive palette visibility on window resize
